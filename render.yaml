@@ -1,0 +1,164 @@
+services:
+  # ==========================================
+  # LOG AGGREGATOR
+  # ==========================================
+  - type: web
+    name: log-aggregator
+    env: docker
+    dockerfilePath: ./log-aggregator/Dockerfile
+    dockerContext: ./log-aggregator
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 8080
+
+  # ==========================================
+  # USER SERVICE
+  # ==========================================
+  - type: web
+    name: user-service
+    env: docker
+    dockerfilePath: ./user-service/Dockerfile
+    dockerContext: ./user-service
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: SERVICE_NAME
+        value: user-service
+      - key: PORT
+        value: 3001
+
+  # ==========================================
+  # PRODUCT SERVICE
+  # ==========================================
+  - type: web
+    name: product-service
+    env: docker
+    dockerfilePath: ./product-service/Dockerfile
+    dockerContext: ./product-service
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: SERVICE_NAME
+        value: product-service
+      - key: PORT
+        value: 3002
+
+  # ==========================================
+  # ORDER SERVICE
+  # ==========================================
+  - type: web
+    name: order-service
+    env: docker
+    dockerfilePath: ./order-service/Dockerfile
+    dockerContext: ./order-service
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: SERVICE_NAME
+        value: order-service
+      - key: PORT
+        value: 3003
+
+  # ==========================================
+  # METRICS SIDECARS (Background Workers)
+  # ==========================================
+  - type: worker
+    name: user-metrics-sidecar
+    env: docker
+    dockerfilePath: ./metrics-sidecar/Dockerfile
+    dockerContext: ./metrics-sidecar
+    plan: starter
+    envVars:
+      - key: SERVICE_NAME
+        value: user-service
+      - key: ENVIRONMENT
+        value: production
+      - key: APP_METRICS_URL
+        value: https://user-service.onrender.com/metrics
+      - key: PORT
+        value: 9001
+
+  - type: worker
+    name: product-metrics-sidecar
+    env: docker
+    dockerfilePath: ./metrics-sidecar/Dockerfile
+    dockerContext: ./metrics-sidecar
+    plan: starter
+    envVars:
+      - key: SERVICE_NAME
+        value: product-service
+      - key: ENVIRONMENT
+        value: production
+      - key: APP_METRICS_URL
+        value: https://product-service.onrender.com/metrics
+      - key: PORT
+        value: 9002
+
+  - type: worker
+    name: order-metrics-sidecar
+    env: docker
+    dockerfilePath: ./metrics-sidecar/Dockerfile
+    dockerContext: ./metrics-sidecar
+    plan: starter
+    envVars:
+      - key: SERVICE_NAME
+        value: order-service
+      - key: ENVIRONMENT
+        value: production
+      - key: APP_METRICS_URL
+        value: https://order-service.onrender.com/metrics
+      - key: PORT
+        value: 9003
+
+  # ==========================================
+  # LOGGING SIDECARS (Background Workers)
+  # ==========================================
+  - type: worker
+    name: user-logging-sidecar
+    env: docker
+    dockerfilePath: ./logging-sidecar/Dockerfile
+    dockerContext: ./logging-sidecar
+    plan: starter
+    envVars:
+      - key: SERVICE_NAME
+        value: user-service
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_AGGREGATOR_URL
+        value: https://log-aggregator.onrender.com/logs
+      - key: LOG_FILE_PATH
+        value: /var/log/app/app.log
+
+  - type: worker
+    name: product-logging-sidecar
+    env: docker
+    dockerfilePath: ./logging-sidecar/Dockerfile
+    dockerContext: ./logging-sidecar
+    plan: starter
+    envVars:
+      - key: SERVICE_NAME
+        value: product-service
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_AGGREGATOR_URL
+        value: https://log-aggregator.onrender.com/logs
+      - key: LOG_FILE_PATH
+        value: /var/log/app/app.log
+
+  - type: worker
+    name: order-logging-sidecar
+    env: docker
+    dockerfilePath: ./logging-sidecar/Dockerfile
+    dockerContext: ./logging-sidecar
+    plan: starter
+    envVars:
+      - key: SERVICE_NAME
+        value: order-service
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_AGGREGATOR_URL
+        value: https://log-aggregator.onrender.com/logs
+      - key: LOG_FILE_PATH
+        value: /var/log/app/app.log

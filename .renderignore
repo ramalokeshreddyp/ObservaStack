@@ -1,0 +1,15 @@
+# Render.com ignore file
+# Files and directories to exclude from deployment
+
+.git/
+.gitignore
+.env
+.env.example
+node_modules/
+README.md
+QUESTIONNAIRE.md
+QUICK_DEPLOY.md
+RENDER_DEPLOYMENT_GUIDE.md
+docker-compose.yml
+*.log
+.DS_Store

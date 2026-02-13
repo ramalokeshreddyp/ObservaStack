@@ -25,7 +25,20 @@ A **Mock Log Aggregator** is included to receive and verify the forwarded logs.
 - Docker
 - Docker Compose
 
-## Quick Start
+## Deployment Options
+
+### Local Development (Docker Compose)
+Use Docker Compose to run the full stack locally (recommended for development and testing).
+
+### Cloud Deployment
+- **Render.com**: See [RENDER_DEPLOYMENT_GUIDE.md](RENDER_DEPLOYMENT_GUIDE.md) for detailed instructions
+- **Railway.app**: One-click deploy with Docker Compose support
+- **Google Cloud Run**: Deploy each service as a containerized app
+- **AWS ECS/Fargate**: Use ECS CLI with Docker Compose files
+
+⚠️ **Note**: Vercel is NOT compatible with this Docker-based architecture.
+
+## Quick Start (Local)
 
 1.  Clone the repository.
 2.  Create the environment file:
